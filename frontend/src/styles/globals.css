@@ -1,0 +1,154 @@
+@import "highlight.js/styles/github-dark.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 240 10% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 8%;
+    --primary: 240 6% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 5% 95%;
+    --secondary-foreground: 240 6% 14%;
+    --muted: 240 5% 95%;
+    --muted-foreground: 240 4% 44%;
+    --accent: 240 5% 94%;
+    --accent-foreground: 240 6% 10%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 6% 90%;
+    --input: 240 6% 88%;
+    --ring: 240 6% 20%;
+    --radius: 0.75rem;
+    --sidebar-background: 240 5% 97%;
+    --sidebar-foreground: 240 6% 18%;
+    --sidebar-border: 240 6% 90%;
+    --sidebar-accent: 240 5% 92%;
+  }
+
+  .dark {
+    --background: 240 10% 4.5%;
+    --foreground: 0 0% 95%;
+    --card: 240 8% 7%;
+    --card-foreground: 0 0% 95%;
+    --popover: 240 8% 7%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 0 0% 96%;
+    --primary-foreground: 240 10% 6%;
+    --secondary: 240 6% 12%;
+    --secondary-foreground: 0 0% 92%;
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 5% 58%;
+    --accent: 240 6% 13%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 6% 14.5%;
+    --input: 240 6% 16%;
+    --ring: 240 5% 65%;
+    --sidebar-background: 240 10% 5.5%;
+    --sidebar-foreground: 240 5% 84%;
+    --sidebar-border: 240 6% 13%;
+    --sidebar-accent: 240 6% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+/* Clean markdown prose styling for AI outputs */
+.markdown-body {
+  @apply text-sm leading-relaxed text-foreground break-words;
+}
+
+.markdown-body p {
+  @apply mb-3 last:mb-0;
+}
+
+.markdown-body ul {
+  @apply mb-3 list-disc pl-5 space-y-1 last:mb-0;
+}
+
+.markdown-body ol {
+  @apply mb-3 list-decimal pl-5 space-y-1 last:mb-0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  @apply font-semibold tracking-tight mt-4 mb-2 first:mt-0;
+}
+
+.markdown-body h1 {
+  @apply text-lg;
+}
+
+.markdown-body h2 {
+  @apply text-base;
+}
+
+.markdown-body h3 {
+  @apply text-sm;
+}
+
+.markdown-body code:not(pre code) {
+  @apply rounded bg-muted px-1.5 py-0.5 font-mono text-xs;
+}
+
+.markdown-body pre {
+  @apply my-3 overflow-x-auto rounded-lg border border-border bg-[#0d1117] p-3.5 text-xs leading-relaxed;
+}
+
+.markdown-body pre code {
+  @apply bg-transparent p-0 font-mono text-xs text-zinc-100;
+}
+
+.markdown-body blockquote {
+  @apply my-3 border-l-2 border-border pl-3.5 italic text-muted-foreground;
+}
+
+.markdown-body table {
+  @apply my-3 w-full border-collapse text-xs;
+}
+
+.markdown-body th,
+.markdown-body td {
+  @apply border border-border px-2.5 py-1.5 text-left;
+}
+
+.markdown-body th {
+  @apply bg-muted/60 font-medium;
+}
