@@ -74,7 +74,7 @@ export function LanguageWorkspace() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 lg:px-8">
+    <div className="mx-auto max-w-5xl space-y-5 px-3.5 py-5 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
       <Card>
         <CardHeader className="pb-4">
           <CardTitle className="flex items-center gap-2 text-base">

@@ -68,17 +68,17 @@ export function DashboardHome() {
   const openTasksCount = tasks.filter((t) => t.status !== "completed" && t.status !== "cancelled").length;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 lg:px-8">
+    <div className="mx-auto max-w-6xl space-y-6 px-3.5 py-5 sm:space-y-8 sm:px-6 sm:py-8 lg:px-8">
       {/* Hero greeting + large prompt box */}
-      <section className="space-y-5 animate-fade-in">
+      <section className="space-y-4 animate-fade-in sm:space-y-5">
         <div className="space-y-1.5">
           <p className="text-xs font-medium text-muted-foreground">
             {health ? `Connected to ${health.app_name} v${health.version}` : "AI Productivity Workspace"}
           </p>
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl lg:text-3xl">
             {greeting}, {preferences.userName.split(" ")[0]}.
           </h2>
-          <p className="max-w-2xl text-sm text-muted-foreground">
+          <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
             What would you like to accomplish today? Launch a quick prompt below or jump directly into any workspace module.
           </p>
         </div>
@@ -99,9 +99,14 @@ export function DashboardHome() {
             placeholder="Ask anything, summarize notes, draft an email, or plan your next task..."
             rows={2}
             aria-label="Quick AI prompt"
-            className="min-h-[56px] flex-1 resize-none bg-transparent px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+            className="min-h-[56px] w-full flex-1 resize-none bg-transparent px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
-          <Button type="submit" size="sm" disabled={!prompt.trim()} className="h-9 shrink-0 rounded-xl px-4">
+          <Button
+            type="submit"
+            size="sm"
+            disabled={!prompt.trim()}
+            className="h-10 w-full shrink-0 rounded-xl px-4 sm:h-9 sm:w-auto"
+          >
             <Send className="h-3.5 w-3.5" />
             Start Chat
           </Button>
@@ -115,7 +120,7 @@ export function DashboardHome() {
       </section>
 
       {/* Usage stats strip */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-xs font-medium text-muted-foreground">API Requests</CardTitle>
@@ -268,7 +273,7 @@ export function DashboardHome() {
                 <Link
                   key={task.id}
                   href="/tasks"
-                  className="flex items-center justify-between gap-3 rounded-lg border border-border/70 px-3 py-2 transition-colors hover:bg-muted/40"
+                  className="flex flex-col gap-2 rounded-lg border border-border/70 px-3 py-2.5 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                 >
                   <div className="min-w-0">
                     <p

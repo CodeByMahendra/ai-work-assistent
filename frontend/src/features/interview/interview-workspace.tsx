@@ -119,7 +119,7 @@ export function InterviewWorkspace() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 lg:px-8">
+    <div className="mx-auto max-w-6xl space-y-5 px-3.5 py-5 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
       {/* Generate Questions Panel */}
       <Card>
         <CardHeader className="pb-4">
@@ -285,7 +285,7 @@ export function InterviewWorkspace() {
             <ResultSkeleton lines={8} />
           ) : evaluation ? (
             <Card className="animate-fade-in">
-              <CardHeader className="flex flex-row items-start justify-between pb-3">
+              <CardHeader className="flex flex-col gap-2 pb-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <CardTitle className="text-base">Evaluation Report</CardTitle>
                   <p className="mt-1 text-xs text-muted-foreground">{evaluation.verdict}</p>

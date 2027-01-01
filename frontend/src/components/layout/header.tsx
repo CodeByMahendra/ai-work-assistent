@@ -24,16 +24,16 @@ export function Header() {
   const activeModel = preferences.selectedModel || health?.gemini_model || "Unavailable";
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-md lg:px-6">
-      <div className="flex min-w-0 items-center gap-3">
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-border bg-background/85 px-3 backdrop-blur-md sm:gap-3 sm:px-4 lg:px-6">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <Button
           variant="ghost"
           size="icon"
           onClick={() => setSidebarOpen(true)}
           aria-label="Open navigation menu"
-          className="h-8 w-8 lg:hidden"
+          className="h-10 w-10 shrink-0 sm:h-9 sm:w-9 lg:hidden"
         >
-          <Menu className="h-4 w-4" />
+          <Menu className="h-5 w-5 sm:h-4 sm:w-4" />
         </Button>
 
         <div className="flex min-w-0 items-center gap-2.5">
@@ -46,8 +46,19 @@ export function Header() {
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
-        {/* Quick command palette trigger */}
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        {/* Mobile command palette icon */}
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setCommandOpen(true)}
+          aria-label="Search modules and chats"
+          className="h-10 w-10 text-muted-foreground hover:text-foreground md:hidden"
+        >
+          <Search className="h-4 w-4" />
+        </Button>
+
+        {/* Desktop command palette trigger */}
         <Button
           variant="outline"
           size="sm"
@@ -82,7 +93,7 @@ export function Header() {
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 text-muted-foreground hover:text-foreground"
+          className="h-10 w-10 text-muted-foreground hover:text-foreground sm:h-8 sm:w-8"
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           aria-label="Toggle theme"
           title="Switch light / dark theme"
@@ -99,7 +110,7 @@ export function Header() {
           variant="ghost"
           size="icon"
           asChild
-          className="h-8 w-8 text-muted-foreground hover:text-foreground"
+          className="h-10 w-10 text-muted-foreground hover:text-foreground sm:h-8 sm:w-8"
           title="Settings"
         >
           <Link href="/settings" aria-label="Settings">

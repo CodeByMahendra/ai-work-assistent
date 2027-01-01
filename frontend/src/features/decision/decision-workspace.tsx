@@ -90,7 +90,7 @@ export function DecisionWorkspace() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 lg:px-8">
+    <div className="mx-auto max-w-6xl space-y-5 px-3.5 py-5 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
@@ -175,7 +175,7 @@ export function DecisionWorkspace() {
               </div>
             </div>
 
-            <Button type="submit" disabled={loading}>
+            <Button type="submit" disabled={loading} className="h-10 w-full sm:h-9 sm:w-auto">
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Scale className="h-4 w-4" />}
               {loading ? "Analyzing Options..." : "Analyze Decision"}
             </Button>
@@ -192,7 +192,7 @@ export function DecisionWorkspace() {
           {/* Summary + Recommendation */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card>
-              <CardHeader className="flex flex-row items-start justify-between pb-2">
+              <CardHeader className="flex flex-wrap items-start justify-between gap-2 pb-2 sm:flex-row">
                 <CardTitle className="text-sm">Summary</CardTitle>
                 <CopyButton text={JSON.stringify(result, null, 2)} label="Copy JSON" />
               </CardHeader>

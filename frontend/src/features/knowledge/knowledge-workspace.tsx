@@ -135,12 +135,12 @@ export function KnowledgeWorkspace() {
   };
 
   return (
-    <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-6 lg:grid-cols-12 lg:px-8">
+    <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-3.5 py-5 sm:gap-6 sm:px-6 sm:py-6 lg:grid-cols-12 lg:px-8">
       {/* Left column: Upload + Indexed Documents */}
       <div className="space-y-4 lg:col-span-5">
         <Card>
           <CardHeader className="pb-3">
-            <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <Database className="h-4 w-4 text-muted-foreground" />
@@ -263,7 +263,7 @@ export function KnowledgeWorkspace() {
                       size="icon"
                       onClick={() => setPendingDelete(doc)}
                       aria-label={`Delete ${doc.filename}`}
-                      className="h-7 w-7 shrink-0 text-muted-foreground hover:text-destructive"
+                      className="h-9 w-9 shrink-0 text-muted-foreground hover:text-destructive sm:h-7 sm:w-7"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
@@ -293,7 +293,7 @@ export function KnowledgeWorkspace() {
                   placeholder="Ask a question about your uploaded documents..."
                   className="flex-1"
                 />
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Label htmlFor="rag-topk" className="shrink-0 text-[11px] text-muted-foreground">
                     Top K
                   </Label>
@@ -304,9 +304,13 @@ export function KnowledgeWorkspace() {
                     max={20}
                     value={topK}
                     onChange={(e) => setTopK(Math.min(20, Math.max(1, Number(e.target.value) || 4)))}
-                    className="w-16 text-xs"
+                    className="h-10 w-16 text-xs sm:h-9"
                   />
-                  <Button type="submit" disabled={queryLoading || !question.trim()} className="shrink-0">
+                  <Button
+                    type="submit"
+                    disabled={queryLoading || !question.trim()}
+                    className="h-10 flex-1 shrink-0 sm:h-9 sm:flex-none"
+                  >
                     {queryLoading ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
@@ -331,7 +335,7 @@ export function KnowledgeWorkspace() {
           <ResultSkeleton lines={6} />
         ) : result ? (
           <Card className="animate-fade-in">
-            <CardHeader className="flex flex-row items-start justify-between gap-2 pb-3">
+            <CardHeader className="flex flex-wrap items-start justify-between gap-2 pb-3 sm:flex-row">
               <div className="space-y-1">
                 <CardTitle className="text-sm">Grounded Answer</CardTitle>
                 <div className="flex flex-wrap items-center gap-1.5">

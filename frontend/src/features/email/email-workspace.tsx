@@ -121,7 +121,7 @@ export function EmailWorkspace() {
   };
 
   return (
-    <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-6 lg:grid-cols-2 lg:px-8">
+    <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-3.5 py-5 sm:gap-6 sm:px-6 sm:py-6 lg:grid-cols-2 lg:px-8">
       {/* Input Panel */}
       <Card>
         <CardHeader>
@@ -242,7 +242,7 @@ export function EmailWorkspace() {
           <ResultSkeleton lines={7} />
         ) : result ? (
           <Card className="animate-fade-in">
-            <CardHeader className="flex flex-row items-start justify-between gap-2 pb-3">
+            <CardHeader className="flex flex-col gap-3 pb-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <CardTitle className="text-base">Generated Email</CardTitle>
                 <div className="mt-1.5 flex flex-wrap items-center gap-1.5">

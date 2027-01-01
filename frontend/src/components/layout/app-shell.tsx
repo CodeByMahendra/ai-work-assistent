@@ -30,7 +30,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [router, setCommandOpen, setSidebarCollapsed, sidebarCollapsed]);
 
   return (
-    <div className="flex min-h-screen w-full bg-background">
+    <div className="flex min-h-[100dvh] w-full bg-background">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header />

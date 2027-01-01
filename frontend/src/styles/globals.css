@@ -67,6 +67,8 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
 
   /* Subtle scrollbars */
@@ -126,6 +128,11 @@
 
 .markdown-body code:not(pre code) {
   @apply rounded bg-muted px-1.5 py-0.5 font-mono text-xs;
+  overflow-wrap: anywhere;
+}
+
+.markdown-body a {
+  overflow-wrap: anywhere;
 }
 
 .markdown-body pre {
@@ -141,7 +148,8 @@
 }
 
 .markdown-body table {
-  @apply my-3 w-full border-collapse text-xs;
+  @apply my-3 block w-full overflow-x-auto border-collapse text-xs;
+  -webkit-overflow-scrolling: touch;
 }
 
 .markdown-body th,

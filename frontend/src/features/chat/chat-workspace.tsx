@@ -330,10 +330,10 @@ export function ChatWorkspace() {
   const lastMessage = messages[messages.length - 1];
 
   return (
-    <div className="flex h-[calc(100vh-3.5rem)] flex-col">
+    <div className="flex h-[calc(100dvh-3.5rem)] min-h-0 flex-col">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-background/70 px-4 py-2 lg:px-6">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-background/70 px-3 py-2 sm:px-4 lg:px-6">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <Badge variant="outline" className="font-mono text-[10px]">
             {preferences.useStreaming ? "SSE Streaming" : "Standard"}
           </Badge>
@@ -349,20 +349,20 @@ export function ChatWorkspace() {
             </Badge>
           ) : null}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <label
-            className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground"
+            className="flex min-h-[34px] cursor-pointer items-center gap-1.5 text-xs text-muted-foreground sm:gap-2"
             title="Enable Gemini Google Search grounding for live info (requires quota/billing on your Gemini API key)"
           >
-            <Globe className="h-3.5 w-3.5" />
-            <span>Web Search</span>
+            <Globe className="h-3.5 w-3.5 shrink-0" />
+            <span className="whitespace-nowrap">Web</span>
             <Switch
               checked={useWebSearch}
               onCheckedChange={setUseWebSearch}
               aria-label="Toggle Google Search grounding"
             />
           </label>
-          <label className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground">
+          <label className="flex min-h-[34px] cursor-pointer items-center gap-1.5 text-xs text-muted-foreground sm:gap-2">
             <span>Stream</span>
             <Switch
               checked={preferences.useStreaming}
@@ -375,17 +375,17 @@ export function ChatWorkspace() {
             size="sm"
             onClick={() => setConfirmClearOpen(true)}
             disabled={messages.length === 0 && !isGenerating}
-            className="h-7 text-xs text-muted-foreground"
+            className="h-8 px-2 text-xs text-muted-foreground"
           >
             <Eraser className="h-3.5 w-3.5" />
-            Clear
+            <span className="hidden sm:inline">Clear</span>
           </Button>
         </div>
       </div>
 
       {/* Messages area */}
-      <div className="flex-1 overflow-y-auto px-4 py-6 lg:px-6">
-        <div className="mx-auto max-w-3xl space-y-5">
+      <div className="flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-4 sm:py-6 lg:px-6">
+        <div className="mx-auto max-w-3xl space-y-4 sm:space-y-5">
           {contextNote ? (
             <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 px-3.5 py-2 text-[11px] text-amber-600 dark:text-amber-400">
               {contextNote}
@@ -430,15 +430,15 @@ export function ChatWorkspace() {
                   ) : null}
 
                   <div
-                    className={`min-w-0 max-w-[85%] space-y-1.5 ${
+                    className={`min-w-0 max-w-[calc(100%-2.5rem)] space-y-1.5 sm:max-w-[85%] ${
                       isUser ? "items-end" : "flex-1 items-start"
                     }`}
                   >
                     <div
                       className={
                         isUser
-                          ? "rounded-2xl rounded-tr-sm bg-primary px-4 py-2.5 text-sm leading-relaxed text-primary-foreground"
-                          : "rounded-2xl rounded-tl-sm border border-border bg-card px-4 py-3 text-sm"
+                          ? "rounded-2xl rounded-tr-sm bg-primary px-3.5 py-2.5 text-sm leading-relaxed text-primary-foreground sm:px-4"
+                          : "overflow-hidden rounded-2xl rounded-tl-sm border border-border bg-card px-3.5 py-3 text-sm sm:px-4"
                       }
                     >
                       {isUser ? (
@@ -475,7 +475,7 @@ export function ChatWorkspace() {
                                 href={src.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex max-w-[200px] items-center gap-1 rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[10px] text-foreground transition-colors hover:bg-accent"
+                                className="inline-flex max-w-full items-center gap-1 rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[10px] text-foreground transition-colors hover:bg-accent sm:max-w-[220px]"
                               >
                                 <span className="truncate">{src.title}</span>
                                 <ExternalLink className="h-2.5 w-2.5 shrink-0 opacity-70" />
@@ -533,9 +533,9 @@ export function ChatWorkspace() {
       </div>
 
       {/* Composer */}
-      <div className="border-t border-border bg-background/95 px-4 py-3 backdrop-blur lg:px-6">
+      <div className="shrink-0 border-t border-border bg-background/95 px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur sm:px-4 sm:py-3 lg:px-6">
         <div className="mx-auto max-w-3xl">
-          <div className="flex items-end gap-2 rounded-2xl border border-border bg-card p-2 shadow-sm transition-colors focus-within:border-ring">
+          <div className="flex items-end gap-2 rounded-2xl border border-border bg-card p-1.5 shadow-sm transition-colors focus-within:border-ring sm:p-2">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -545,10 +545,10 @@ export function ChatWorkspace() {
                   void sendMessage(input);
                 }
               }}
-              placeholder="Message AI Work Assistant... (Enter to send, Shift+Enter for newline)"
+              placeholder="Message AI Work Assistant..."
               rows={1}
               aria-label="Chat message input"
-              className="max-h-40 min-h-[40px] flex-1 resize-none bg-transparent px-2.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+              className="max-h-36 min-h-[42px] min-w-0 flex-1 resize-none bg-transparent px-2.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none sm:max-h-40 sm:min-h-[40px]"
             />
             {isGenerating ? (
               <Button
@@ -557,7 +557,7 @@ export function ChatWorkspace() {
                 size="icon"
                 onClick={handleStop}
                 aria-label="Stop generating"
-                className="h-9 w-9 shrink-0 rounded-xl"
+                className="h-10 w-10 shrink-0 rounded-xl sm:h-9 sm:w-9"
               >
                 <Square className="h-3.5 w-3.5 fill-current" />
               </Button>
@@ -568,14 +568,14 @@ export function ChatWorkspace() {
                 disabled={!input.trim()}
                 onClick={() => void sendMessage(input)}
                 aria-label="Send message"
-                className="h-9 w-9 shrink-0 rounded-xl"
+                className="h-10 w-10 shrink-0 rounded-xl sm:h-9 sm:w-9"
               >
                 <Send className="h-4 w-4" />
               </Button>
             )}
           </div>
-          <p className="mt-1.5 text-center text-[10px] text-muted-foreground">
-            Connected to <code className="font-mono">{preferences.useStreaming ? "POST /api/v1/chat/stream" : "POST /api/v1/chat"}</code>
+          <p className="mt-1.5 hidden text-center text-[10px] text-muted-foreground sm:block">
+            Enter to send · Shift+Enter for newline · <code className="font-mono">{preferences.useStreaming ? "POST /api/v1/chat/stream" : "POST /api/v1/chat"}</code>
           </p>
         </div>
       </div>

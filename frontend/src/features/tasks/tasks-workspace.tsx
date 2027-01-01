@@ -185,7 +185,7 @@ export function TasksWorkspace() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 lg:px-8">
+    <div className="mx-auto max-w-5xl space-y-5 px-3.5 py-5 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
       {/* Natural Language Gemini Function Calling Bar */}
       <Card>
         <CardHeader className="pb-3">
@@ -234,13 +234,13 @@ export function TasksWorkspace() {
       </Card>
 
       {/* Toolbar: Filters + Manual Add */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <NativeSelect
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
             aria-label="Filter by priority"
-            className="h-8 w-[140px] text-xs"
+            className="h-10 w-full text-xs sm:h-8 sm:w-[140px]"
           >
             <option value="">All priorities</option>
             <option value="urgent">Urgent</option>
@@ -253,7 +253,7 @@ export function TasksWorkspace() {
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             aria-label="Filter by status"
-            className="h-8 w-[145px] text-xs"
+            className="h-10 w-full text-xs sm:h-8 sm:w-[145px]"
           >
             <option value="">All statuses</option>
             <option value="todo">To Do</option>
@@ -263,7 +263,11 @@ export function TasksWorkspace() {
           </NativeSelect>
         </div>
 
-        <Button size="sm" onClick={() => setShowManualForm((v) => !v)} className="h-8 text-xs">
+        <Button
+          size="sm"
+          onClick={() => setShowManualForm((v) => !v)}
+          className="h-10 w-full text-xs sm:h-8 sm:w-auto"
+        >
           {showManualForm ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
           {showManualForm ? "Close Form" : "New Task"}
         </Button>
@@ -357,11 +361,11 @@ export function TasksWorkspace() {
                   {isEditing ? (
                     <div className="space-y-3">
                       <Input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} />
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
                         <NativeSelect
                           value={editPriority}
                           onChange={(e) => setEditPriority(e.target.value as TaskPriority)}
-                          className="h-8 w-[125px] text-xs"
+                          className="h-10 w-full text-xs sm:h-8 sm:w-[125px]"
                         >
                           <option value="low">Low</option>
                           <option value="medium">Medium</option>
@@ -371,7 +375,7 @@ export function TasksWorkspace() {
                         <NativeSelect
                           value={editStatus}
                           onChange={(e) => setEditStatus(e.target.value as TaskStatus)}
-                          className="h-8 w-[135px] text-xs"
+                          className="h-10 w-full text-xs sm:h-8 sm:w-[135px]"
                         >
                           <option value="todo">To Do</option>
                           <option value="in_progress">In Progress</option>
@@ -382,19 +386,21 @@ export function TasksWorkspace() {
                           type="date"
                           value={editDeadline}
                           onChange={(e) => setEditDeadline(e.target.value)}
-                          className="h-8 w-[155px] text-xs"
+                          className="h-10 w-full text-xs sm:h-8 sm:w-[155px]"
                         />
-                        <Button size="sm" className="h-8 text-xs" onClick={() => void saveEdit(task.id)}>
-                          Save
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          className="h-8 text-xs"
-                          onClick={() => setEditingId(null)}
-                        >
-                          Cancel
-                        </Button>
+                        <div className="flex gap-2 sm:contents">
+                          <Button size="sm" className="h-10 flex-1 text-xs sm:h-8 sm:flex-none" onClick={() => void saveEdit(task.id)}>
+                            Save
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-10 flex-1 text-xs sm:h-8 sm:flex-none"
+                            onClick={() => setEditingId(null)}
+                          >
+                            Cancel
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   ) : (

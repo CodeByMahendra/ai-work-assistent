@@ -70,10 +70,10 @@ export function SettingsWorkspace() {
   const allowedModels = usage?.allowed_models ?? (health?.gemini_model ? [health.gemini_model] : []);
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 lg:px-8">
+    <div className="mx-auto max-w-4xl space-y-5 px-3.5 py-5 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
       {/* Backend Status */}
       <Card>
-        <CardHeader className="flex flex-row items-start justify-between gap-3 pb-3">
+        <CardHeader className="flex flex-col gap-3 pb-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <CardTitle className="flex items-center gap-2 text-base">
               <ShieldCheck className="h-4 w-4 text-muted-foreground" />
@@ -226,7 +226,7 @@ export function SettingsWorkspace() {
 
       {/* Local Data Management */}
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between pb-3">
+        <CardHeader className="flex flex-col gap-3 pb-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="text-sm">Local Conversation History</CardTitle>
             <CardDescription>
